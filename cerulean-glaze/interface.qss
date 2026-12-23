@@ -1,0 +1,1483 @@
+/* =========================================================================
+ * VNote 4.x Theme: Cerulean Glaze (晴空釉彩) v5 — Modern Dimensional Edition
+ * Strictly Valid Qt 6.9+ QSS — Zero Broken Tokens, Full UI Coverage
+ * ========================================================================= */
+
+QWidget {
+    color: @widgets#qwidget#fg;
+    background-color: @widgets#qwidget#bg;
+    font-family: "Inter", "Microsoft YaHei UI", "Microsoft YaHei", "微软雅黑", "PingFang SC", "Noto Sans SC", "Segoe UI", "Helvetica Neue", sans-serif;
+}
+
+QWidget[DialogCentralWidget="true"] {
+    border: none;
+    background-color: transparent;
+}
+
+QWidget[HitSettingWidget="true"] {
+    border: 2px solid @widgets#qwidget#info#border;
+    border-radius: 7px;
+}
+
+/* Semantic State Borders */
+*[State="info"] { border: 1px solid @widgets#qwidget#info#border; }
+*[State="warning"] { border: 1px solid @widgets#qwidget#warning#border; }
+*[State="error"] { border: 1px solid @widgets#qwidget#error#border; }
+*[State="success"] { border: 1px solid @widgets#qwidget#success#border; }
+
+/* QAbstractScrollArea */
+QAbstractScrollArea {
+    border: 1px solid @widgets#qabstractscrollarea#border;
+}
+
+QAbstractScrollArea::corner {
+    background-color: @widgets#qabstractscrollarea#corner#bg;
+    border: none;
+}
+
+vnotex--SearchPanel QAbstractScrollArea {
+    border: none;
+}
+
+/* =========================================================================
+ * Main Window, MenuBar & ToolBars (Subtle Porcelain Sheen)
+ * ========================================================================= */
+QMainWindow {
+    color: @widgets#qmainwindow#fg;
+    background-color: #F4F7FB;
+}
+
+QMainWindow::separator {
+    width: 1px;
+    height: 1px;
+    background-color: #E2E8F0;
+}
+
+QMenuBar {
+    background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #FAFCFF, stop:1 #EFF4FA);
+    border-bottom: 1px solid #E2E8F0;
+    padding: 2px 6px;
+    color: #334155;
+}
+
+QMenuBar::item {
+    padding: 5px 10px;
+    border-radius: 6px;
+    background-color: transparent;
+}
+
+QMenuBar::item:selected {
+    background-color: #DBEAFE;
+    color: #1D4ED8;
+}
+
+QToolBar {
+    border: none;
+    background-color: #FFFFFF;
+    border-bottom: 1px solid #E2E8F0;
+    spacing: 4px;
+    padding: 3px 8px;
+}
+
+QToolBar::separator {
+    width: 1px;
+    height: 16px;
+    border: none;
+    background-color: #E2E8F0;
+    margin: 4px 5px;
+}
+
+QToolBarExtension#qt_toolbar_ext_button {
+    qproperty-icon: url(expand_toolbar.svg);
+    background-color: transparent;
+    border-radius: 6px;
+}
+
+QToolBarExtension#qt_toolbar_ext_button:hover {
+    background-color: #EBF3FE;
+}
+
+QToolBarExtension#qt_toolbar_ext_button:pressed {
+    background-color: #DBEAFE;
+}
+
+/* Top Window TitleBar */
+vnotex--TitleBar QLabel[TitleBarTitle="true"] {
+    padding: 5px 4px;
+    margin: 0px;
+    font-weight: 600;
+    color: #0F172A;
+}
+
+vnotex--TitleBar QToolBar {
+    qproperty-iconSize: 16px 16px;
+    background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #FAFCFF, stop:1 #EFF4FA);
+    border-bottom: 1px solid #E2E8F0;
+    padding: 3px 8px;
+}
+
+/* ToolBox */
+vnotex--ToolBox QWidget[ToolBoxTitle="true"] {
+    border-bottom: 2px solid @widgets#toolbox#title#border;
+    margin: 0px;
+    padding: 0px;
+}
+
+vnotex--ToolBox QToolButton[ToolBoxTitleButton="true"] {
+    padding: 5px 10px 5px 6px;
+    margin: 0px;
+    border: none;
+    border-radius: 6px;
+}
+
+vnotex--ToolBox QToolButton[ToolBoxTitleButton="true"]:checked {
+    font-weight: bold;
+    color: @widgets#toolbox#title#button#active#fg;
+    background-color: @widgets#toolbox#title#button#active#bg;
+}
+
+/* =========================================================================
+ * QDockWidget — Fixed Full-Size Float/Close Icons + Modern Porcelain Header
+ * ========================================================================= */
+QDockWidget {
+    color: #0F172A;
+    background-color: #F6F9FD;
+    titlebar-close-icon: url(close.svg);
+    titlebar-normal-icon: url(float.svg);
+}
+
+QDockWidget::title {
+    background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #FAFCFF, stop:1 #EDF3FA);
+    text-align: center left;
+    border-bottom: 1px solid #DFE7F2;
+    padding: 5px 8px;
+    font-weight: 600;
+    color: #0F172A;
+}
+
+/* CRITICAL: Keep no padding & no explicit height so Qt 6 never crushes icon rect */
+QDockWidget::close-button, QDockWidget::float-button {
+    border: none;
+    border-radius: 4px;
+    icon-size: 16px;
+    width: 18px;
+    background-color: transparent;
+}
+
+QDockWidget::float-button:hover {
+    background-color: #DBEAFE;
+}
+
+QDockWidget::close-button:hover {
+    background-color: #FFE4E6;
+}
+
+QDockWidget::float-button:pressed {
+    background-color: #BFDBFE;
+}
+
+QDockWidget::close-button:pressed {
+    background-color: #FECDD3;
+}
+
+QDockWidget::close-button {
+    subcontrol-position: top right;
+    subcontrol-origin: margin;
+    position: absolute;
+    top: 0px;
+    right: 4px;
+    bottom: 0px;
+}
+
+QDockWidget::float-button {
+    subcontrol-position: top right;
+    subcontrol-origin: margin;
+    position: absolute;
+    top: 0px;
+    right: 26px;
+    bottom: 0px;
+}
+
+/* Compact, Seamless Dock Panel Toolbars (Outline / Notebook / Tag / Search) */
+QDockWidget QToolBar,
+QDockWidget vnotex--TitleBar QToolBar {
+    background-color: transparent;
+    border: none;
+    padding: 1px 2px;
+    spacing: 1px;
+    qproperty-iconSize: 15px 15px;
+}
+
+QDockWidget QToolBar QToolButton,
+QDockWidget vnotex--TitleBar QToolButton {
+    border-radius: 5px;
+    padding: 2px 3px;
+    margin: 0px;
+    min-width: 0px;
+    min-height: 20px;
+    border: 1px solid transparent;
+    background-color: transparent;
+}
+
+QDockWidget QToolBar QToolButton[popupMode="1"],
+QDockWidget vnotex--TitleBar QToolButton[popupMode="1"] {
+    padding-right: 14px;
+}
+
+QDockWidget QToolBar QToolButton:hover,
+QDockWidget vnotex--TitleBar QToolButton:hover {
+    background-color: #EBF3FE;
+    border: 1px solid #CBDDF7;
+    color: #1D4ED8;
+}
+
+QDockWidget QToolBar QToolButton:checked,
+QDockWidget QToolBar QToolButton:pressed,
+QDockWidget vnotex--TitleBar QToolButton:checked,
+QDockWidget vnotex--TitleBar QToolButton:pressed {
+    background-color: #DBEAFE;
+    border: 1px solid #93C5FD;
+    color: #1D4ED8;
+}
+
+QDockWidget QLineEdit {
+    padding: 3px 7px;
+    min-height: 20px;
+    min-width: 40px;
+    border-radius: 6px;
+    font-size: 12px;
+}
+
+QDockWidget QLineEdit:focus {
+    padding: 2px 6px;
+    border: 2px solid #2563EB;
+}
+
+/* =========================================================================
+ * Generic QTabBar & QTabWidget
+ * ========================================================================= */
+QTabWidget {
+    border: none;
+}
+
+QTabWidget::pane {
+    border: none;
+    background-color: #FFFFFF;
+}
+
+QTabWidget::tab-bar {
+    alignment: left;
+}
+
+QTabBar {
+    border: none;
+    background-color: #F4F7FB;
+    qproperty-drawBase: 0;
+}
+
+QTabBar::tab {
+    color: #475467;
+    background-color: transparent;
+    border: 1px solid transparent;
+    border-radius: 7px;
+}
+
+QTabBar::tab:top, QTabBar::tab:bottom {
+    padding: 5px 14px;
+    margin: 4px 2px;
+    min-height: 20px;
+}
+
+QTabBar::tab:right {
+    border-right: 3px solid transparent;
+    padding: 8px 5px;
+    margin: 3px 3px 3px 5px;
+}
+
+QTabBar::tab:left {
+    border-left: 3px solid transparent;
+    padding: 8px 5px;
+    margin: 3px 5px 3px 3px;
+}
+
+QTabBar::tab:hover {
+    color: #0F172A;
+    background-color: #E6EFFC;
+}
+
+QTabBar::tab:selected {
+    color: #1D4ED8;
+    background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #FFFFFF, stop:1 #F8FBFF);
+    border: 1px solid #C8D9EE;
+    font-weight: 600;
+}
+
+QTabBar::tab:top:selected, QTabBar::tab:bottom:selected {
+    border-top: 2px solid #2563EB;
+}
+
+QTabBar::tab:right:selected {
+    border: 1px solid #93C5FD;
+    border-right: 3px solid #2563EB;
+}
+
+QTabBar::tab:left:selected {
+    border: 1px solid #93C5FD;
+    border-left: 3px solid #2563EB;
+}
+
+QTabBar::close-button {
+    image: url(close_grey.svg);
+    subcontrol-position: right;
+    border-radius: 4px;
+    padding: 2px;
+}
+
+QTabBar::close-button:focus, QTabBar::close-button:hover {
+    image: url(close.svg);
+    background-color: #FFE4E6;
+}
+
+QTabBar::scroller {
+    width: 20px;
+}
+
+QTabBar QToolButton {
+    border: none;
+    background-color: #F4F7FB;
+    border-radius: 4px;
+}
+
+QTabBar QToolButton::right-arrow:enabled { image: url(right.svg); }
+QTabBar QToolButton::left-arrow:enabled { image: url(left.svg); }
+QTabBar QToolButton::right-arrow:disabled { image: url(right_disabled.svg); }
+QTabBar QToolButton::left-arrow:disabled { image: url(left_disabled.svg); }
+
+/* =========================================================================
+ * Far-Left / Right MainWindow SideBar (Complete 4-Edge Pill Card)
+ * ========================================================================= */
+QTabBar[MainWindowSideBar="true"] {
+    background-color: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #EEF3FA, stop:1 #F5F8FD);
+    border: none;
+    border-right: 1px solid #DFE7F2;
+    padding: 0px;
+    qproperty-drawBase: 0;
+}
+
+QTabBar[MainWindowSideBar="true"]::tab:left {
+    color: #475467;
+    background-color: transparent;
+    border: 1px solid transparent;
+    border-left: 3px solid transparent;
+    border-radius: 8px;
+    margin: 3px 5px 3px 3px;
+    padding: 9px 4px;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+QTabBar[MainWindowSideBar="true"]::tab:right {
+    color: #475467;
+    background-color: transparent;
+    border: 1px solid transparent;
+    border-right: 3px solid transparent;
+    border-radius: 8px;
+    margin: 3px 3px 3px 5px;
+    padding: 9px 4px;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+QTabBar[MainWindowSideBar="true"]::tab:left:hover {
+    color: #0F172A;
+    background-color: #E6EFFC;
+    border: 1px solid #CBDDF7;
+    border-left: 3px solid #93C5FD;
+}
+
+QTabBar[MainWindowSideBar="true"]::tab:right:hover {
+    color: #0F172A;
+    background-color: #E6EFFC;
+    border: 1px solid #CBDDF7;
+    border-right: 3px solid #93C5FD;
+}
+
+QTabBar[MainWindowSideBar="true"]::tab:left:selected {
+    color: #1D4ED8;
+    background-color: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #EFF6FF, stop:0.35 #FFFFFF, stop:1 #FFFFFF);
+    border: 1px solid #93C5FD;
+    border-left: 3px solid #2563EB;
+    font-weight: 600;
+}
+
+QTabBar[MainWindowSideBar="true"]::tab:right:selected {
+    color: #1D4ED8;
+    background-color: qlineargradient(x1:1, y1:0, x2:0, y2:0, stop:0 #EFF6FF, stop:0.35 #FFFFFF, stop:1 #FFFFFF);
+    border: 1px solid #93C5FD;
+    border-right: 3px solid #2563EB;
+    font-weight: 600;
+}
+
+QTabBar[MainWindowSideBar="true"]::tab:left:pressed,
+QTabBar[MainWindowSideBar="true"]::tab:right:pressed {
+    color: #1D4ED8;
+    background-color: #DBEAFE;
+}
+
+/* =========================================================================
+ * Top Document Tab Bar (ViewSplit2 — Elevated Porcelain Tabs)
+ * ========================================================================= */
+vnotex--ViewSplit2 QTabBar {
+    background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #F6F9FD, stop:1 #EFF4FA);
+    border-bottom: 1px solid #E2E8F0;
+    padding: 0px 6px;
+    qproperty-drawBase: 0;
+}
+
+vnotex--ViewSplit2 QTabBar::tab {
+    background-color: transparent;
+    color: #475467;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    padding: 5px 12px;
+    margin: 4px 2px;
+    min-height: 22px;
+}
+
+vnotex--ViewSplit2 QTabBar::tab:hover {
+    background-color: #E6EFFC;
+    border: 1px solid #D5E4F7;
+    color: #0F172A;
+}
+
+vnotex--ViewSplit2 QTabBar::tab:selected {
+    background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #FFFFFF, stop:1 #F8FBFF);
+    color: #1D4ED8;
+    border: 1px solid #C8D9EE;
+    border-top: 2px solid #2563EB;
+    font-weight: 600;
+}
+
+vnotex--ViewSplit2 QTabBar[ViewSplitFlash="true"]::tab:selected {
+    background-color: @widgets#viewsplit#flash#bg;
+    color: #FFFFFF;
+}
+
+vnotex--ViewWindow2 QToolBar[ViewWindowToolBar="true"] {
+    background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #FFFFFF, stop:1 #FAFCFF);
+    border-bottom: 1px solid #E6ECF5;
+    padding: 3px 10px;
+}
+
+/* =========================================================================
+ * QToolTip
+ * ========================================================================= */
+QToolTip {
+    border: 1px solid #334155;
+    border-radius: 7px;
+    padding: 6px 11px;
+    color: #F8FAFC;
+    background-color: #0F172A;
+}
+
+/* =========================================================================
+ * QToolButton
+ * ========================================================================= */
+QToolButton {
+    border: 1px solid transparent;
+    border-radius: 6px;
+    color: #334155;
+    background-color: transparent;
+    margin: 1px;
+    padding: 4px 6px;
+}
+
+QToolButton:checked {
+    color: #1D4ED8;
+    background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #E6F0FF, stop:1 #DBEAFE);
+    border: 1px solid #93C5FD;
+}
+
+QToolButton:hover {
+    border: 1px solid #DBEAFE;
+    color: #1D4ED8;
+    background-color: #EFF6FF;
+}
+
+QToolButton:pressed {
+    color: #1E40AF;
+    background-color: #C7DFFE;
+    border: 1px solid #93C5FD;
+}
+
+QToolButton::menu-button {
+    border: none;
+    width: 16px;
+    border-radius: 4px;
+}
+
+QToolButton::menu-arrow {
+    image: url(arrow_dropdown.svg);
+    width: 14px;
+    height: 14px;
+}
+
+QCalendarWidget QToolButton#qt_calendar_monthbutton {
+    padding-right: 16px;
+}
+
+QCalendarWidget QToolButton#qt_calendar_monthbutton::menu-indicator {
+    image: url(arrow_dropdown.svg);
+    subcontrol-origin: padding;
+    subcontrol-position: right center;
+    width: 14px;
+    height: 14px;
+}
+
+QToolButton[popupMode="1"] {
+    padding-right: 16px;
+}
+
+QToolButton[ActionToolButton="true"] {
+    border: none;
+}
+
+QToolButton[ActionToolButton="true"]::menu-indicator,
+QToolButton[NoMenuIndicator="true"]::menu-indicator {
+    image: none;
+}
+
+/* =========================================================================
+ * Status Bar — Modern Color-Coded Pill Badges
+ * ========================================================================= */
+QStatusBar {
+    color: #475467;
+    background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #F9FBFE, stop:1 #F1F5FA);
+    border-top: 1px solid #E2E8F0;
+    min-height: 26px;
+}
+
+QStatusBar::item {
+    border: none;
+}
+
+vnotex--StatusBar, vnotex--StatusWidget {
+    color: #334155;
+    background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #FAFCFF, stop:1 #F2F6FC);
+    border: 1px solid #DFE7F2;
+    border-radius: 8px;
+}
+
+vnotex--StatusBar > QWidget,
+vnotex--StatusWidget > QWidget#StatusWidgetStack,
+vnotex--StatusWidget QLabel#StatusWidgetMessage {
+    background-color: transparent;
+}
+
+vnotex--StatusBar > QLabel#StatusBarMessageLabel,
+vnotex--StatusWidget QLabel#StatusWidgetMessage {
+    padding: 4px 10px;
+}
+
+QWidget[StatusBarCol="1"],
+QWidget[StatusBarCol="3"],
+QWidget[StatusBarCol="4"],
+QWidget[StatusBarCol="5"] {
+    border-radius: 6px;
+    padding: 3px 9px;
+    margin: 2px 2px;
+    font-size: 11.5px;
+}
+
+/* Cursor / Position — Cerulean Pill */
+QWidget[StatusBarCol="1"] {
+    background-color: #EFF6FF;
+    border: 1px solid #DBEAFE;
+    color: #1E40AF;
+    font-weight: 500;
+}
+
+/* Spelling — Crisp Porcelain Pill */
+QWidget[StatusBarCol="3"] {
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    color: #475467;
+}
+QWidget[StatusBarCol="3"]:hover {
+    background-color: #EFF6FF;
+    border: 1px solid #93C5FD;
+    color: #1D4ED8;
+}
+QWidget[StatusBarCol="3"]:pressed {
+    background-color: #DBEAFE;
+    border: 1px solid #60A5FA;
+}
+
+/* Syntax (RICHMARKDOWN) — Iris Violet Pill */
+QWidget[StatusBarCol="4"] {
+    background-color: #F5F3FF;
+    border: 1px solid #DDD6FE;
+    color: #6D28D9;
+    font-weight: 600;
+}
+
+/* Mode (Insert / Normal) — Emerald Jade Pill */
+QWidget[StatusBarCol="5"] {
+    background-color: #ECFDF5;
+    border: 1px solid #A7F3D0;
+    color: #047857;
+    font-weight: 600;
+}
+
+/* =========================================================================
+ * QPushButton (Tactile Secondary & Luminous Cerulean Gradient Primary)
+ * ========================================================================= */
+QPushButton {
+    color: #334155;
+    background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #FFFFFF, stop:1 #F8FAFC);
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+    padding: 7px 18px;
+    min-width: 74px;
+    font-weight: 500;
+}
+
+QPushButton:hover {
+    color: #1D4ED8;
+    background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #F5F9FF, stop:1 #EAF2FF);
+    border: 1px solid #93C5FD;
+}
+
+QPushButton:pressed {
+    color: #1E40AF;
+    background-color: #DBEAFE;
+    border: 1px solid #60A5FA;
+}
+
+QPushButton:focus {
+    color: #1D4ED8;
+    background-color: #FFFFFF;
+    border: 1px solid #2563EB;
+}
+
+QPushButton:checked {
+    color: #1D4ED8;
+    background-color: #DBEAFE;
+    border: 1px solid #93C5FD;
+}
+
+QPushButton:flat {
+    border: none;
+    background-color: transparent;
+}
+
+QPushButton:flat:hover {
+    background-color: #EBF3FE;
+    color: #1D4ED8;
+}
+
+QPushButton:default,
+QPushButton:default:focus {
+    background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #3B82F6, stop:1 #2563EB);
+    border: 1px solid #1D4ED8;
+    color: #FFFFFF;
+    font-weight: 600;
+}
+
+QPushButton:default:hover {
+    background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #2563EB, stop:1 #1D4ED8);
+    border: 1px solid #1E40AF;
+    color: #FFFFFF;
+}
+
+QPushButton:default:pressed {
+    background-color: #1E40AF;
+    border: 1px solid #1E3A8A;
+    color: #FFFFFF;
+}
+
+QPushButton:disabled {
+    color: #94A3B8;
+    background-color: #F1F5F9;
+    border: 1px solid #E2E8F0;
+}
+
+QPushButton::menu-indicator {
+    image: url(arrow_dropdown.svg);
+    width: 14px;
+    height: 14px;
+}
+
+QPushButton[DangerButton="true"]:hover, QToolButton[DangerButton="true"]:hover {
+    color: #FFFFFF;
+    background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #F43F5E, stop:1 #E11D48);
+    border: 1px solid #BE123C;
+    border-radius: 7px;
+}
+
+/* =========================================================================
+ * QMenu
+ * ========================================================================= */
+QMenu {
+    color: #182230;
+    background-color: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 9px;
+    padding: 5px 0px;
+}
+
+QMenu::icon {
+    margin: 4px 4px 4px 8px;
+}
+
+QMenu::item {
+    padding: 6px 20px 6px 10px;
+    border: none;
+    margin: 1px 5px;
+    border-radius: 6px;
+}
+
+QMenu::item:selected {
+    color: #1D4ED8;
+    background-color: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #E4F0FF, stop:1 #F2F7FF);
+}
+
+QMenu::item:disabled {
+    color: #94A3B8;
+}
+
+QMenu::icon:checked {
+    border: 1px solid #2563EB;
+    border-radius: 4px;
+}
+
+QMenu::separator {
+    height: 1px;
+    background-color: #E2E8F0;
+    margin: 5px 12px;
+}
+
+QMenu::indicator {
+    width: 16px;
+    height: 16px;
+    margin-left: 6px;
+}
+
+QMenu::indicator:non-exclusive:unchecked,
+QMenu::indicator:exclusive:unchecked {
+    image: none;
+}
+
+QMenu::indicator:non-exclusive:checked {
+    image: url(menu_checkbox.svg);
+}
+
+QMenu::indicator:exclusive:checked {
+    image: url(menu_radiobutton.svg);
+}
+
+QMenu::right-arrow {
+    image: url(right.svg);
+    width: 14px;
+    height: 14px;
+}
+
+vnotex--LabelWithButtonsWidget {
+    background-color: #FFFFFF;
+    border-radius: 6px;
+}
+
+vnotex--LabelWithButtonsWidget:hover {
+    background-color: #EBF3FE;
+}
+
+vnotex--LabelWithButtonsWidget QLabel {
+    color: #182230;
+}
+
+vnotex--LabelWithButtonsWidget QLabel:hover {
+    color: #1D4ED8;
+}
+
+/* =========================================================================
+ * Dialogs, Inputs, ComboBoxes & Form Controls
+ * ========================================================================= */
+QDialog {
+    color: #182230;
+    background-color: #F6F9FD;
+}
+
+QDialog QLabel {
+    color: #334155;
+    font-weight: 500;
+    background-color: transparent;
+}
+
+QDialog QToolButton {
+    color: #334155;
+    font-weight: 500;
+    padding: 5px 10px;
+    border-radius: 7px;
+    border: 1px solid transparent;
+    background-color: transparent;
+}
+
+QDialog QToolButton:hover {
+    background-color: #EBF3FE;
+    border: 1px solid #DBEAFE;
+    color: #1D4ED8;
+}
+
+QDialog QToolButton:pressed {
+    background-color: #DBEAFE;
+    color: #1E40AF;
+}
+
+QDialog QFrame[frameShape="4"] {
+    background-color: #E2E8F0;
+    max-height: 1px;
+    border: none;
+}
+
+vnotex--DragDropAreaIndicator {
+    border: 2px dashed #93C5FD;
+    border-radius: 10px;
+    background-color: #EFF6FF;
+    margin: 4px;
+    max-height: 200px;
+}
+
+QComboBox {
+    padding: 5px 28px 5px 10px;
+    min-height: 24px;
+    color: #182230;
+    background-color: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+}
+
+QComboBox:hover {
+    background-color: #FFFFFF;
+    border: 1px solid #94A3B8;
+}
+
+QComboBox:focus, QComboBox:on {
+    background-color: #FFFFFF;
+    border: 2px solid #2563EB;
+    padding: 4px 27px 4px 9px;
+}
+
+QComboBox:disabled {
+    color: #94A3B8;
+    background-color: #F1F5F9;
+    border: 1px solid #E2E8F0;
+}
+
+QComboBox::drop-down {
+    subcontrol-origin: padding;
+    subcontrol-position: top right;
+    width: 26px;
+    border: none;
+    background-color: transparent;
+}
+
+QComboBox::down-arrow {
+    image: url(arrow_dropdown.svg);
+    width: 14px;
+    height: 14px;
+}
+
+QComboBox::down-arrow:disabled {
+    image: url(arrow_dropdown_disabled.svg);
+    width: 14px;
+    height: 14px;
+}
+
+QComboBox QAbstractItemView {
+    padding: 4px;
+    border: 1px solid #CBD5E1;
+    border-radius: 9px;
+    background-color: #FFFFFF;
+    color: #182230;
+    selection-color: #1D4ED8;
+    selection-background-color: #DBEAFE;
+    outline: none;
+}
+
+QComboBox QAbstractItemView::item {
+    background-color: transparent;
+    color: #334155;
+    padding: 6px 10px;
+    border-radius: 6px;
+    min-height: 22px;
+}
+
+QComboBox QAbstractItemView::item:hover,
+QComboBox QAbstractItemView::item:selected {
+    color: #1D4ED8;
+    background-color: #DBEAFE;
+}
+
+vnotex--NotebookSelector2 {
+    icon-size: 18px;
+    margin: 4px 8px 4px 8px;
+    font-weight: 600;
+}
+
+QLabel {
+    border: none;
+    color: #182230;
+    background-color: transparent;
+}
+
+vnotex--DragDropAreaIndicator QLabel {
+    color: #1D4ED8;
+    font-size: 12pt;
+    font-weight: bold;
+}
+
+vnotex--MainWindow2 QLabel#MainWindowTipsLabel {
+    font-size: 20pt;
+    font-weight: bold;
+    color: @widgets#mainwindow#tips_label#fg;
+    background-color: @widgets#mainwindow#tips_label#bg;
+}
+
+QLineEdit {
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+    padding: 6px 10px;
+    min-height: 22px;
+    color: #182230;
+    background-color: #FFFFFF;
+    selection-color: #182230;
+    selection-background-color: #C7DFFE;
+}
+
+QLineEdit:hover {
+    border: 1px solid #94A3B8;
+    background-color: #FFFFFF;
+}
+
+QLineEdit:focus {
+    border: 2px solid #2563EB;
+    padding: 5px 9px;
+    background-color: #FFFFFF;
+}
+
+QLineEdit[State="error"],
+QLineEdit[State="error"]:hover,
+QLineEdit[State="error"]:focus {
+    border: 1px solid #E11D48;
+    padding: 6px 10px;
+}
+
+QLineEdit:disabled {
+    color: #94A3B8;
+    background-color: #F1F5F9;
+    border: 1px solid #E2E8F0;
+}
+
+QLineEdit[EmbeddedLineEdit="true"],
+QLineEdit[EmbeddedLineEdit="true"]:hover,
+QLineEdit[EmbeddedLineEdit="true"]:focus {
+    border: none;
+    padding: 0px;
+    margin: 0px;
+    min-height: 0px;
+    color: #182230;
+    background-color: transparent;
+}
+
+QPlainTextEdit, QTextEdit {
+    color: #182230;
+    background-color: #FFFFFF;
+    selection-color: #182230;
+    selection-background-color: #C7DFFE;
+}
+
+QDialog QTextEdit,
+QDialog QPlainTextEdit {
+    background-color: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+    padding: 6px 10px;
+    color: #182230;
+}
+
+QDialog QTextEdit:hover,
+QDialog QPlainTextEdit:hover {
+    border: 1px solid #94A3B8;
+}
+
+QDialog QTextEdit:focus,
+QDialog QPlainTextEdit:focus {
+    border: 2px solid #2563EB;
+    padding: 5px 9px;
+}
+
+vte--VTextEdit {
+    border: none;
+    margin: 0px;
+    padding: 0px;
+}
+
+vte--TablePreviewSheet {
+    border: none;
+    background-color: transparent;
+}
+
+QScrollArea#nodeWidgetScrollArea,
+QScrollArea#linkWidgetScrollArea,
+QTextEdit#mindMapNodeNoteWidget {
+    border: none;
+    background-color: transparent;
+}
+
+/* =========================================================================
+ * QTreeView & QListView — Luminous Gradient Pill Selection & Tree Guides
+ * ========================================================================= */
+QTreeView, QListView {
+    color: #1E293B;
+    background-color: #F7FAFE;
+    alternate-background-color: #F2F6FC;
+    show-decoration-selected: 1;
+    border: none;
+    selection-background-color: transparent;
+    outline: none;
+    padding: 6px 6px;
+}
+
+QTreeView::item, QListView::item {
+    padding: 6px 10px;
+    margin: 2px 2px;
+    min-height: 20px;
+    border-radius: 7px;
+    border: 1px solid transparent;
+    border-left: 3px solid transparent;
+    color: #1E293B;
+}
+
+QTreeView QLineEdit,
+QTreeView QLineEdit:focus {
+    min-height: 0px;
+    padding: 1px 4px;
+    border: 1px solid #2563EB;
+    border-radius: 4px;
+}
+
+QTreeView::item:hover, QListView::item:hover {
+    color: #0F172A;
+    background-color: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #EBF3FF, stop:1 #F6FAFF);
+    border: 1px solid #DBEAFE;
+    border-left: 3px solid #93C5FD;
+}
+
+QTreeView::item:selected,
+QTreeView::item:selected:active,
+QListView::item:selected,
+QListView::item:selected:active {
+    color: #1D4ED8;
+    background-color: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #C7DFFE, stop:0.55 #DCEBFF, stop:1 #EEF5FF);
+    border: 1px solid #93C5FD;
+    border-left: 3px solid #2563EB;
+    font-weight: 600;
+}
+
+QTreeView::item:selected:!active,
+QListView::item:selected:!active {
+    color: #1E40AF;
+    background-color: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #D7E8FE, stop:0.65 #E8F2FF, stop:1 #F3F8FF);
+    border: 1px solid #BFDBFE;
+    border-left: 3px solid #3B82F6;
+    font-weight: 600;
+}
+
+QTreeView::item:disabled, QListView::item:disabled {
+    background-color: transparent;
+    color: #94A3B8;
+}
+
+/* Modern Tree Hierarchy Guides & Pill Chevrons (Outline + Nested Trees) */
+QTreeView::branch,
+QTreeView::branch:hover,
+QTreeView::branch:selected,
+QTreeView::branch:selected:active,
+QTreeView::branch:selected:!active {
+    background-color: transparent;
+    border: none;
+}
+
+QTreeView::branch:has-siblings:!adjoins-item {
+    border-image: url(branch_line.svg) 0;
+}
+
+QTreeView::branch:has-siblings:adjoins-item {
+    border-image: url(branch_more.svg) 0;
+}
+
+QTreeView::branch:!has-children:!has-siblings:adjoins-item {
+    border-image: url(branch_end.svg) 0;
+}
+
+QTreeView::branch:has-children:!has-siblings:closed,
+QTreeView::branch:closed:has-children:has-siblings {
+    border-image: none;
+    image: url(branch_closed.svg);
+}
+
+QTreeView::branch:open:has-children:!has-siblings,
+QTreeView::branch:open:has-children:has-siblings {
+    border-image: none;
+    image: url(branch_open.svg);
+}
+
+/* =========================================================================
+ * Dedicated Outline Panel (大纲) — Elevated White TOC Card (vnotex::OutlineView)
+ * ========================================================================= */
+vnotex--OutlineView,
+vnotex--OutlineViewer QTreeWidget,
+vnotex--OutlineViewer2 QTreeWidget,
+vnotex--OutlineViewer QTreeView,
+vnotex--OutlineViewer2 QTreeView {
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    margin: 4px 6px 6px 6px;
+    padding: 6px 4px;
+    color: #1E293B;
+    font-size: 13px;
+}
+
+vnotex--OutlineView::item,
+vnotex--OutlineViewer QTreeWidget::item,
+vnotex--OutlineViewer2 QTreeWidget::item,
+vnotex--OutlineViewer QTreeView::item,
+vnotex--OutlineViewer2 QTreeView::item {
+    padding: 5px 8px;
+    margin: 1px 2px;
+    min-height: 20px;
+    border-radius: 7px;
+    color: #1E293B;
+    font-weight: 500;
+}
+
+vnotex--OutlineView::item:hover,
+vnotex--OutlineViewer QTreeWidget::item:hover,
+vnotex--OutlineViewer2 QTreeWidget::item:hover,
+vnotex--OutlineViewer QTreeView::item:hover,
+vnotex--OutlineViewer2 QTreeView::item:hover {
+    color: #1D4ED8;
+    background-color: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #EFF6FF, stop:1 #F8FBFF);
+    border: 1px solid #DBEAFE;
+    border-left: 3px solid #60A5FA;
+}
+
+vnotex--OutlineView::item:selected,
+vnotex--OutlineView::item:selected:active,
+vnotex--OutlineView::item:selected:!active,
+vnotex--OutlineViewer QTreeWidget::item:selected,
+vnotex--OutlineViewer2 QTreeWidget::item:selected,
+vnotex--OutlineViewer QTreeView::item:selected,
+vnotex--OutlineViewer2 QTreeView::item:selected {
+    color: #1D4ED8;
+    background-color: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #C7DFFE, stop:0.55 #DCEBFF, stop:1 #F0F6FF);
+    border: 1px solid #93C5FD;
+    border-left: 3px solid #2563EB;
+    font-weight: 600;
+}
+
+vnotex--FileListView::item {
+    border-bottom: none;
+    padding: 7px 10px;
+    margin: 2px 2px;
+    border-radius: 7px;
+}
+
+/* =========================================================================
+ * QSplitter
+ * ========================================================================= */
+QSplitter { border: none; }
+QSplitter::handle { background-color: #E2E8F0; }
+QSplitter::handle:hover { background-color: #60A5FA; }
+QSplitter::handle:pressed { background-color: #2563EB; }
+QSplitter::handle:vertical { height: 2px; }
+QSplitter::handle:horizontal { width: 2px; }
+
+/* =========================================================================
+ * QScrollBar — Slim Luminous Rounded Style
+ * ========================================================================= */
+QScrollBar::add-page, QScrollBar::sub-page { background-color: transparent; }
+
+QScrollBar:vertical {
+    background-color: transparent;
+    width: 9px;
+    margin: 2px 1px;
+    padding: 0px;
+    border: none;
+}
+QScrollBar::handle:vertical {
+    background-color: #CBD5E1;
+    border-radius: 4px;
+    min-height: 32px;
+}
+QScrollBar::handle:vertical:hover { background-color: #60A5FA; }
+QScrollBar::handle:vertical:pressed { background-color: #2563EB; }
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
+    height: 0px; width: 0px; background: none; border: none;
+}
+QScrollBar::up-arrow:vertical, QScrollBar::down-arrow:vertical {
+    image: none; width: 0px; height: 0px;
+}
+
+QScrollBar:horizontal {
+    background-color: transparent;
+    height: 9px;
+    margin: 1px 2px;
+    padding: 0px;
+    border: none;
+}
+QScrollBar::handle:horizontal {
+    background-color: #CBD5E1;
+    border-radius: 4px;
+    min-width: 32px;
+}
+QScrollBar::handle:horizontal:hover { background-color: #60A5FA; }
+QScrollBar::handle:horizontal:pressed { background-color: #2563EB; }
+QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal {
+    height: 0px; width: 0px; background: none; border: none;
+}
+QScrollBar::left-arrow:horizontal, QScrollBar::right-arrow:horizontal {
+    image: none; width: 0px; height: 0px;
+}
+
+/* =========================================================================
+ * QCheckBox & QRadioButton
+ * ========================================================================= */
+QCheckBox {
+    spacing: 8px;
+    background-color: transparent;
+    color: #182230;
+}
+QCheckBox:disabled { color: #94A3B8; }
+QCheckBox::indicator { width: 18px; height: 18px; border-radius: 5px; }
+QCheckBox::indicator:unchecked { image: url(checkbox_unchecked.svg); }
+QCheckBox::indicator:unchecked:disabled { image: url(checkbox_unchecked_disabled.svg); }
+QCheckBox::indicator:checked { image: url(checkbox_checked.svg); }
+QCheckBox::indicator:checked:disabled { image: url(checkbox_checked_disabled.svg); }
+QCheckBox::indicator:hover { background-color: #EFF6FF; }
+QCheckBox::indicator:pressed { background-color: #DBEAFE; }
+
+QRadioButton {
+    spacing: 8px;
+    background-color: transparent;
+    color: #182230;
+}
+QRadioButton:disabled { color: #94A3B8; }
+QRadioButton::indicator { width: 18px; height: 18px; border-radius: 9px; }
+QRadioButton::indicator:unchecked { image: url(radiobutton_unchecked.svg); }
+QRadioButton::indicator:unchecked:disabled { image: url(radiobutton_unchecked_disabled.svg); }
+QRadioButton::indicator:checked { image: url(radiobutton_checked.svg); }
+QRadioButton::indicator:checked:disabled { image: url(radiobutton_checked_disabled.svg); }
+QRadioButton::indicator:hover { background-color: #EFF6FF; }
+
+/* =========================================================================
+ * QAbstractSpinBox, QHeaderView, QProgressBar, QGroupBox, QSlider
+ * ========================================================================= */
+QAbstractSpinBox {
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+    color: #182230;
+    background-color: #FFFFFF;
+    padding: 5px 28px 5px 10px;
+    min-height: 24px;
+    selection-color: #182230;
+    selection-background-color: #C7DFFE;
+}
+QAbstractSpinBox:disabled { color: #94A3B8; background-color: #F1F5F9; border: 1px solid #E2E8F0; }
+QAbstractSpinBox:hover { border: 1px solid #94A3B8; }
+QAbstractSpinBox:focus { border: 2px solid #2563EB; padding: 4px 27px 4px 9px; }
+
+QAbstractSpinBox::up-button {
+    subcontrol-origin: border; subcontrol-position: top right;
+    width: 24px; border: none; border-top-right-radius: 7px; background-color: transparent;
+}
+QAbstractSpinBox::up-button:hover { background-color: #EBF3FE; }
+QAbstractSpinBox::up-button:pressed { background-color: #DBEAFE; }
+QAbstractSpinBox::up-arrow { image: url(up.svg); width: 11px; height: 11px; }
+QAbstractSpinBox::up-arrow:disabled, QAbstractSpinBox::up-arrow:off { image: url(up_disabled.svg); }
+
+QAbstractSpinBox::down-button {
+    subcontrol-origin: border; subcontrol-position: bottom right;
+    width: 24px; border: none; border-bottom-right-radius: 7px; background-color: transparent;
+}
+QAbstractSpinBox::down-button:hover { background-color: #EBF3FE; }
+QAbstractSpinBox::down-button:pressed { background-color: #DBEAFE; }
+QAbstractSpinBox::down-arrow { image: url(down.svg); width: 11px; height: 11px; }
+QAbstractSpinBox::down-arrow:disabled, QAbstractSpinBox::down-arrow:off { image: url(down_disabled.svg); }
+
+QHeaderView::section {
+    color: #334155;
+    background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #F9FBFE, stop:1 #EFF4FA);
+    padding: 6px 8px;
+    font-weight: 600;
+    border: none;
+    border-right: 1px solid #E2E8F0;
+    border-bottom: 1px solid #E2E8F0;
+}
+QHeaderView::section:checked { color: #1D4ED8; background-color: #DBEAFE; }
+QHeaderView::down-arrow { image: url(down.svg); width: 12px; height: 12px; }
+QHeaderView::up-arrow { image: url(up.svg); width: 12px; height: 12px; }
+
+QProgressBar {
+    background-color: #E2E8F0;
+    border: none;
+    border-radius: 5px;
+    text-align: center;
+    min-height: 8px;
+    max-height: 12px;
+    color: #182230;
+}
+QProgressBar::chunk {
+    background-color: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #2563EB, stop:1 #60A5FA);
+    border-radius: 5px;
+}
+
+QGroupBox {
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    margin-top: 14px;
+    padding: 14px 12px 10px 12px;
+}
+QGroupBox::title {
+    color: #0F172A;
+    font-weight: 600;
+    subcontrol-origin: margin;
+    subcontrol-position: top left;
+    position: absolute;
+    padding: 0px 6px;
+    top: 4px;
+    left: 12px;
+}
+
+QSlider::groove:horizontal { border: none; height: 4px; background-color: #CBD5E1; border-radius: 2px; margin: 2px 0px; }
+QSlider::handle:horizontal { border: 2px solid #FFFFFF; background-color: #2563EB; width: 14px; height: 14px; margin: -6px 0px; border-radius: 8px; }
+QSlider::handle:horizontal:hover { background-color: #1D4ED8; }
+QSlider::add-page:horizontal { background-color: transparent; }
+QSlider::sub-page:horizontal { border: none; background-color: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #2563EB, stop:1 #60A5FA); border-radius: 2px; margin: 2px 0px; }
+
+QSlider::groove:vertical { border: none; width: 4px; background-color: #CBD5E1; border-radius: 2px; margin: 0px 2px; }
+QSlider::handle:vertical { border: 2px solid #FFFFFF; background-color: #2563EB; width: 14px; height: 14px; margin: 0px -6px; border-radius: 8px; }
+QSlider::handle:vertical:hover { background-color: #1D4ED8; }
+QSlider::add-page:vertical { background-color: transparent; }
+QSlider::sub-page:vertical { border: none; background-color: #2563EB; border-radius: 2px; margin: 0px 2px; }
+
+QSizeGrip { image: url(sizegrip.svg); width: 14px; height: 14px; }
+
+/* =========================================================================
+ * VNote Popups, Toasts, Settings Cards & Inline Banners
+ * ========================================================================= */
+vnotex--EntryPopup {
+    background-color: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 10px;
+}
+
+vnotex--NotificationToast {
+    color: #182230;
+    background-color: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 9px;
+}
+
+QFrame[SettingsCard="true"] {
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    padding: 2px 0px;
+    margin: 5px 0px;
+}
+
+QLabel[SettingsCardTitle="true"] {
+    font-size: 10.5pt;
+    font-weight: bold;
+    color: #0F172A;
+    background-color: transparent;
+    border: none;
+}
+
+QLabel[SettingsDescription="true"] {
+    font-size: 8.5pt;
+    color: #64748B;
+    background-color: transparent;
+    border: none;
+}
+
+QFrame[SettingsSeparator="true"] {
+    background-color: #EEF2F7;
+    border: none;
+    max-height: 1px;
+}
+
+QWidget[SettingsRow="true"] { background-color: transparent; border: none; }
+QFrame[SettingsCard="true"] QWidget[SettingsContainer="true"] { background-color: transparent; }
+
+vnotex--InlineBanner {
+    background-color: #F4F7FB;
+    color: #182230;
+    border: none;
+    border-top: 1px solid #E2E8F0;
+    border-bottom: 1px solid #E2E8F0;
+    border-left: 3px solid @base#info#fg;
+}
+vnotex--InlineBanner[BannerSeverity="warning"] { border-left: 3px solid @base#warning#fg; }
+vnotex--InlineBanner[BannerSeverity="error"] { border-left: 3px solid @base#error#fg; }
+vnotex--InlineBanner QLabel { background-color: transparent; color: #182230; }
+
+*[SeverityText="info"] { color: @base#info#fg; }
+*[SeverityText="warning"] { color: @base#warning#fg; }
+*[SeverityText="error"] { color: @base#error#fg; }
+*[MutedText="true"] { color: @base#muted#fg; }
+
+/* =========================================================================
+ * Settings View Toolbar — Unified Dialog-Style Primary/Secondary Buttons
+ * ========================================================================= */
+vnotex--SettingsWidget QToolBar,
+vnotex--SettingsViewWindow QToolBar,
+vnotex--SettingsViewWindow2 QToolBar,
+vnotex--SettingsWindow QToolBar {
+    background-color: #F6F9FD;
+    border-bottom: 1px solid #DFE7F2;
+    padding: 4px 10px;
+    spacing: 6px;
+    qproperty-iconSize: 22px 22px;
+    qproperty-layoutDirection: RightToLeft;
+}
+
+vnotex--SettingsWidget QToolBar QToolButton,
+vnotex--SettingsViewWindow QToolBar QToolButton,
+vnotex--SettingsViewWindow2 QToolBar QToolButton,
+vnotex--SettingsWindow QToolBar QToolButton {
+    background-color: transparent;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    padding: 3px 6px;
+    margin: 0px 2px;
+}
+
+vnotex--SettingsWidget QToolBar QToolButton:hover,
+vnotex--SettingsViewWindow QToolBar QToolButton:hover,
+vnotex--SettingsViewWindow2 QToolBar QToolButton:hover,
+vnotex--SettingsWindow QToolBar QToolButton:hover {
+    background-color: #EFF6FF;
+    border: 1px solid #BFDBFE;
+}
+
+vnotex--SettingsWidget QToolBar QToolButton:pressed,
+vnotex--SettingsViewWindow QToolBar QToolButton:pressed,
+vnotex--SettingsViewWindow2 QToolBar QToolButton:pressed,
+vnotex--SettingsWindow QToolBar QToolButton:pressed {
+    background-color: #DBEAFE;
+    border: 1px solid #93C5FD;
+}

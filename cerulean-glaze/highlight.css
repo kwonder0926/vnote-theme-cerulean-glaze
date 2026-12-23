@@ -1,0 +1,203 @@
+/* =========================================================================
+ * Cerulean Glaze (晴空釉彩) v6 — High-Contrast Eye-Friendly Code Highlighting
+ * Full PrismJS Support: Syntax Tokens + Line Numbers + Floating Code Toolbar
+ * ========================================================================= */
+
+code[class*="language-"],
+pre[class*="language-"] {
+    color: #182230;
+    background: none;
+    font-family: "JetBrains Mono", "YaHei Consolas Hybrid", Consolas, Menlo, Monaco, monospace;
+    text-align: left;
+    white-space: pre;
+    word-spacing: normal;
+    word-break: normal;
+    word-wrap: normal;
+    font-size: 0.88rem;
+    line-height: 1.66;
+    tab-size: 4;
+    hyphens: none;
+}
+
+pre[class*="language-"] {
+    background: linear-gradient(180deg, #FAFCFF 0%, #F5F8FC 100%) !important;
+    border: 1px solid #DCE6F2;
+    border-top: 2.5px solid #93C5FD;
+    border-radius: 10px;
+    padding: 13px 80px 13px 16px;
+    margin: 0;
+    overflow: auto;
+}
+
+/* Prism Line Numbers Plugin — Pixel-Aligned Gutter */
+pre[class*="language-"].line-numbers {
+    position: relative;
+    padding-left: 3.6em !important;
+    counter-reset: linenumber;
+}
+
+pre[class*="language-"].line-numbers > code {
+    position: relative;
+    white-space: inherit;
+}
+
+.line-numbers .line-numbers-rows {
+    position: absolute;
+    pointer-events: none;
+    top: 0;
+    font-size: 100%;
+    left: -3.6em;
+    width: 3.0em;
+    letter-spacing: -0.5px;
+    border-right: 1px solid #E2E8F0;
+    padding-right: 0.6em;
+    box-sizing: border-box;
+    user-select: none;
+}
+
+.line-numbers-rows > span {
+    display: block;
+    counter-increment: linenumber;
+    line-height: 1.66;
+}
+
+.line-numbers-rows > span:before {
+    content: counter(linenumber);
+    color: #94A3B8;
+    display: block;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Prism Code Toolbar — Floating Top-Right Glass Pill */
+div.code-toolbar {
+    position: relative;
+    margin: 14px 0;
+}
+
+div.code-toolbar > .toolbar {
+    position: absolute !important;
+    top: 9px !important;
+    right: 10px !important;
+    z-index: 5 !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 2px !important;
+    padding: 3px 4px !important;
+    background: rgba(255, 255, 255, 0.88) !important;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid #DCE6F4 !important;
+    border-radius: 8px !important;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06) !important;
+    opacity: 0.65;
+    transition: opacity 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+div.code-toolbar:hover > .toolbar,
+div.code-toolbar:focus-within > .toolbar,
+div.code-toolbar.vx-collapsed > .toolbar {
+    opacity: 1 !important;
+    border-color: #BFDBFE !important;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.10) !important;
+}
+
+/* Syntax Tokens (High-Contrast Eye-Friendly Cerulean Glaze Palette) */
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata,
+.hljs-comment,
+.hljs-quote {
+    color: #64748B;
+    font-style: italic;
+}
+
+.token.punctuation {
+    color: #475467;
+}
+
+.token.namespace {
+    opacity: 0.85;
+}
+
+.token.property,
+.token.tag,
+.token.attr-name,
+.token.symbol,
+.token.deleted,
+.hljs-attr,
+.hljs-attribute,
+.hljs-variable {
+    color: #B45309;
+}
+
+.token.number,
+.token.boolean,
+.token.constant,
+.hljs-number,
+.hljs-literal {
+    color: #C2410C;
+    font-weight: 500;
+}
+
+.token.selector,
+.token.string,
+.token.char,
+.token.inserted,
+.hljs-string,
+.hljs-regexp,
+.hljs-addition {
+    color: #15803D;
+}
+
+.token.operator,
+.token.entity,
+.token.url,
+.language-css .token.string,
+.style .token.string,
+.hljs-operator,
+.hljs-deletion {
+    color: #E11D48;
+}
+
+.token.atrule,
+.token.attr-value,
+.token.keyword,
+.hljs-keyword,
+.hljs-selector-tag {
+    color: #7C3AED;
+    font-weight: 600;
+}
+
+.token.function,
+.hljs-title,
+.hljs-title.function_,
+.hljs-function {
+    color: #1D4ED8;
+    font-weight: 600;
+}
+
+.token.class-name,
+.token.builtin,
+.hljs-type,
+.hljs-built_in,
+.hljs-title.class_ {
+    color: #4338CA;
+    font-weight: 600;
+}
+
+.token.regex,
+.token.important,
+.token.variable {
+    color: #B45309;
+}
+
+.token.important,
+.token.bold {
+    font-weight: 700;
+}
+
+.token.italic {
+    font-style: italic;
+}
