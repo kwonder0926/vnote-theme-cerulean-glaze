@@ -1,8 +1,8 @@
 # Cerulean Glaze (晴空釉彩) — VNote 4 Theme
 
-一款为 [VNote 4.x](https://github.com/vnotex/vnote)（Qt 6.9+）打造的现代化亮色护眼主题。采用纯白无滤镜基底与和谐多色语义配色，提供全套重绘双色 SVG 图标、重构的 Markdown 预览排版与高对比度护眼代码高亮。
+一款为 [VNote 4.x](https://github.com/vnotex/vnote)打造的现代化亮色护眼主题。采用纯白无滤镜基底与和谐多色语义配色，提供全套重绘双色 SVG 图标、重构的 Markdown 预览排版与高对比度护眼代码高亮。
 
-A modern, eye-friendly light theme for **VNote 4.x (Qt 6.9+)** featuring a crisp porcelain-white canvas, harmonious semantic accents, 170+ custom dual-tone SVG icons, refined UI chrome, and high-contrast syntax highlighting.
+A modern, eye-friendly light theme for **VNote 4.x ** featuring a crisp porcelain-white canvas, harmonious semantic accents, 170+ custom dual-tone SVG icons, refined UI chrome, and high-contrast syntax highlighting.
 
 ---
 
