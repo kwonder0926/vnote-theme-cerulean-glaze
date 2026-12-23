@@ -56,12 +56,12 @@ QMainWindow::separator {
 QMenuBar {
     background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #FAFCFF, stop:1 #EFF4FA);
     border-bottom: 1px solid #E2E8F0;
-    padding: 2px 6px;
+    padding: 1px 6px;
     color: #334155;
 }
 
 QMenuBar::item {
-    padding: 5px 10px;
+    padding: 3px 8px;
     border-radius: 6px;
     background-color: transparent;
 }
@@ -75,16 +75,19 @@ QToolBar {
     border: none;
     background-color: #FFFFFF;
     border-bottom: 1px solid #E2E8F0;
-    spacing: 4px;
-    padding: 3px 8px;
+    padding: 0px 6px;
+    margin: 0px;
+    spacing: 2px;
+    min-height: 0px;
+    qproperty-iconSize: 14px 14px;
 }
 
 QToolBar::separator {
     width: 1px;
-    height: 16px;
+    height: 12px;
     border: none;
     background-color: #E2E8F0;
-    margin: 4px 5px;
+    margin: 2px 4px;
 }
 
 QToolBarExtension#qt_toolbar_ext_button {
@@ -103,17 +106,34 @@ QToolBarExtension#qt_toolbar_ext_button:pressed {
 
 /* Top Window TitleBar */
 vnotex--TitleBar QLabel[TitleBarTitle="true"] {
-    padding: 5px 4px;
+    padding: 2px 4px;
     margin: 0px;
     font-weight: 600;
     color: #0F172A;
 }
 
 vnotex--TitleBar QToolBar {
-    qproperty-iconSize: 16px 16px;
+    qproperty-iconSize: 15px 15px;
     background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #FAFCFF, stop:1 #EFF4FA);
     border-bottom: 1px solid #E2E8F0;
-    padding: 3px 8px;
+    padding: 1px 6px;
+}
+
+/* MainWindow2 Top Toolbar Row (frameless title bar) — hard slim clamp.
+   Placed BEFORE QDockWidget / ViewWindow2 / Settings toolbars so those
+   rules win the tie and explicitly reset max-height to 16777215px. */
+vnotex--MainWindow2 QToolBar {
+    max-height: 28px;
+}
+
+vnotex--MainWindow2 QToolButton {
+    padding: 1px 5px;
+    margin: 0px 1px;
+    min-height: 0px;
+}
+
+vnotex--MainWindow2 QToolButton[popupMode="1"] {
+    padding-right: 15px;
 }
 
 /* ToolBox */
@@ -206,6 +226,7 @@ QDockWidget vnotex--TitleBar QToolBar {
     padding: 1px 2px;
     spacing: 1px;
     qproperty-iconSize: 15px 15px;
+    max-height: 16777215px;
 }
 
 QDockWidget QToolBar QToolButton,
@@ -467,6 +488,13 @@ vnotex--ViewWindow2 QToolBar[ViewWindowToolBar="true"] {
     background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #FFFFFF, stop:1 #FAFCFF);
     border-bottom: 1px solid #E6ECF5;
     padding: 3px 10px;
+    max-height: 16777215px;
+    qproperty-iconSize: 16px 16px;
+}
+
+vnotex--ViewWindow2 QToolBar[ViewWindowToolBar="true"] QToolButton {
+    padding: 3px 5px;
+    margin: 0px 1px;
 }
 
 /* =========================================================================
@@ -536,6 +564,23 @@ QCalendarWidget QToolButton#qt_calendar_monthbutton::menu-indicator {
 
 QToolButton[popupMode="1"] {
     padding-right: 16px;
+}
+
+/* =========================================================================
+ * Compact Toolbar Buttons — plain descendant selectors are guaranteed to
+ * hit the top main toolbar row (frameless title bar) at any nesting depth.
+ * Specialized toolbars override these via higher selector specificity
+ * (QDockWidget / ViewWindow2 / Settings rules above and below).
+ * ========================================================================= */
+QToolBar QToolButton {
+    padding: 1px 5px;
+    margin: 0px 1px;
+    min-height: 0px;
+}
+
+/* Keep room for the dropdown arrow on "New Note ▾" / "Quick Access ▾" */
+QToolBar QToolButton[popupMode="1"] {
+    padding-right: 15px;
 }
 
 QToolButton[ActionToolButton="true"] {
@@ -1450,6 +1495,7 @@ vnotex--SettingsWindow QToolBar {
     background-color: #F6F9FD;
     border-bottom: 1px solid #DFE7F2;
     padding: 4px 10px;
+    max-height: 16777215px;
     spacing: 6px;
     qproperty-iconSize: 22px 22px;
     qproperty-layoutDirection: RightToLeft;

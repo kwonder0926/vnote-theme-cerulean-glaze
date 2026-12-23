@@ -69,8 +69,14 @@ A modern, eye-friendly light theme for **VNote 4.x (Qt 6.9+)** featuring a crisp
 │   ├── markdown-editor-highlight.theme # Markdown 代码块编辑器高亮主题
 │   ├── *.svg                        # 控件矢量资源（箭头、复选框、树引导线等）
 │   └── icons/                       # 143 个全量定制功能图标
+├── screenshots/                     # 主题效果预览截图目录 / Preview screenshots
+│   ├── preview-edit.png             # 编辑模式与大纲预览图 / Edit mode & outline preview
+│   ├── preview-read.png             # 阅读模式预览图 / Read mode preview
+│   └── preview-settings.png         # 设置界面预览图 / Settings UI preview
+├── Cerulean-Glaze-Showcase.md       # 主题演示文档（用于截图展示）/ Demo showcase document
 ├── CONTRIBUTING.md                  # 贡献与修改指南
 ├── LICENSE                          # MIT 开源许可证
+├── .gitignore                       # Git 忽略规则 / Git ignore rules
 └── README.md
 ```
 
