@@ -124,6 +124,23 @@ vnotex--MainWindow2 QToolBar > QWidget QLineEdit {
     padding-bottom: 1px;
 }
 
+/* Popup menus owned by top-bar widgets (settings gear, "New Note ▾",
+ * "Quick Access ▾", …) are top-level popups, NOT toolbar-row content — but
+ * their widget-parent chain still runs through the toolbar's child widgets,
+ * so the generic clamps above would squeeze the menu to 30px and squash its
+ * vertical padding. Exempt QMenu here: equal selector length, placed after
+ * the clamps (wins the tie); the 5px padding mirrors the global QMenu rule
+ * (QMenu { padding: 5px 0px; }) so the menu renders at natural height. */
+vnotex--MainWindow2 QToolBar > QMenu,
+vnotex--MainWindow2 QToolBar > QWidget QMenu {
+    min-height: 0px;
+    max-height: 16777215px;
+    margin-top: 0px;
+    margin-bottom: 0px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+}
+
 /* UnitedEntry command combo (expanded) — comfortable text without breaking
  * the 38px bar; :focus/:on shave 1px padding to absorb the focus border. */
 vnotex--MainWindow2 QToolBar > QWidget QComboBox {
