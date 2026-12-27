@@ -73,7 +73,7 @@ QMenuBar::item:selected {
 
 QToolBar {
     border: none;
-    background-color: #FFFFFF;
+    background-color: @widgets#qwidget#bg;
     border-bottom: 1px solid #E2E8F0;
     padding: 1px 6px;
     margin: 0px;
@@ -89,72 +89,14 @@ QToolBar::separator {
     margin: 2px 4px;
 }
 
-/* =========================================================================
- * MainWindow2 Top Toolbar Row (frameless title bar) — slim clamp WITHOUT
- * letting addWidget()-embedded custom entries (UnitedEntry) sink to the
- * bottom: their own natural height (~51px) must also be compressed, so the
- * layout can vertically center them inside the 38px bar. Child widgets and
- * their inner form/button controls are clamped via the rules below, using
- * only generic QWidget/QToolButton/QPushButton/QLineEdit selectors so the
- * rules hit regardless of the C++ class name of the embedded entry.
- * ========================================================================= */
-vnotex--MainWindow2 QToolBar {
-    min-height: 38px;
-    max-height: 38px;
-}
-
-vnotex--MainWindow2 QToolBar > QWidget {
-    min-height: 0px;
-    max-height: 34px;
-    margin-top: 0px;
-    margin-bottom: 0px;
-    padding-top: 0px;
-    padding-bottom: 0px;
-}
-
-vnotex--MainWindow2 QToolBar > QWidget QWidget,
-vnotex--MainWindow2 QToolBar > QWidget QToolButton,
-vnotex--MainWindow2 QToolBar > QWidget QPushButton,
-vnotex--MainWindow2 QToolBar > QWidget QLineEdit {
-    min-height: 0px;
-    max-height: 30px;
-    margin-top: 0px;
-    margin-bottom: 0px;
-    padding-top: 1px;
-    padding-bottom: 1px;
-}
-
-/* Popup menus owned by top-bar widgets (settings gear, "New Note ▾",
- * "Quick Access ▾", …) are top-level popups, NOT toolbar-row content — but
- * their widget-parent chain still runs through the toolbar's child widgets,
- * so the generic clamps above would squeeze the menu to 30px and squash its
- * vertical padding. Exempt QMenu here: equal selector length, placed after
- * the clamps (wins the tie); the 5px padding mirrors the global QMenu rule
- * (QMenu { padding: 5px 0px; }) so the menu renders at natural height. */
-vnotex--MainWindow2 QToolBar > QMenu,
-vnotex--MainWindow2 QToolBar > QWidget QMenu {
-    min-height: 0px;
-    max-height: 16777215px;
-    margin-top: 0px;
-    margin-bottom: 0px;
-    padding-top: 5px;
-    padding-bottom: 5px;
-}
-
-/* UnitedEntry command combo (expanded) — comfortable text without breaking
- * the 38px bar; :focus/:on shave 1px padding to absorb the focus border. */
-vnotex--MainWindow2 QToolBar > QWidget QComboBox {
-    min-height: 24px;
-    max-height: 30px;
-    padding: 2px 24px 2px 8px;
-    margin-top: 0px;
-    margin-bottom: 0px;
-}
-
-vnotex--MainWindow2 QToolBar > QWidget QComboBox:focus,
-vnotex--MainWindow2 QToolBar > QWidget QComboBox:on {
-    padding: 1px 23px 1px 7px;
-}
+/* NOTE: The frameless title bar row (vnotex--MainWindow2 top toolbar) must
+ * keep its natural, content-driven height. Do NOT re-add min/max-height
+ * clamps on QToolBar or generic "> QWidget" child rules here: squeezing the
+ * addWidget()-embedded entries (UnitedEntry) and the expanding spacer
+ * previously interfered with frameless window dragging (qwindowkit
+ * hit-test) and left a mismatched strip across the bar. Per-widget styling
+ * lives in the dedicated QDockWidget / ViewWindow2 / Settings toolbar
+ * rules below. */
 
 QToolBarExtension#qt_toolbar_ext_button {
     qproperty-icon: url(expand_toolbar.svg);
@@ -285,14 +227,6 @@ QDockWidget vnotex--TitleBar QToolBar {
     padding: 1px 2px;
     spacing: 1px;
     qproperty-iconSize: 15px 15px;
-    min-height: 0px;
-    max-height: 16777215px;
-}
-
-/* Explicitly lift the MainWindow2 child-clamp inheritance for dock panels */
-QDockWidget QToolBar > QWidget {
-    min-height: 0px;
-    max-height: 16777215px;
 }
 
 QDockWidget QToolBar QToolButton,
@@ -554,14 +488,7 @@ vnotex--ViewWindow2 QToolBar[ViewWindowToolBar="true"] {
     background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #FFFFFF, stop:1 #FAFCFF);
     border-bottom: 1px solid #E6ECF5;
     padding: 3px 10px;
-    min-height: 0px;
-    max-height: 16777215px;
     qproperty-iconSize: 16px 16px;
-}
-
-vnotex--ViewWindow2 QToolBar[ViewWindowToolBar="true"] > QWidget {
-    min-height: 0px;
-    max-height: 16777215px;
 }
 
 vnotex--ViewWindow2 QToolBar[ViewWindowToolBar="true"] QToolButton {
@@ -641,9 +568,9 @@ QToolButton[popupMode="1"] {
 /* =========================================================================
  * Compact Toolbar Buttons — plain descendant selectors are guaranteed to
  * hit the top main toolbar row (frameless title bar) at any nesting depth.
- * The slim look comes from the 38px clamp plus the child-widget compression
- * rules near the top of this file, which keep addWidget()-embedded entries
- * (UnitedEntry) centered; these paddings keep the plain buttons compact.
+ * The bar keeps its natural content-driven height (no height clamps here or
+ * near the top of this file — they interfered with frameless dragging);
+ * these paddings keep the plain buttons compact.
  * Specialized toolbars override these via higher selector specificity
  * (QDockWidget / ViewWindow2 / Settings rules above and below).
  * ========================================================================= */
@@ -1571,19 +1498,9 @@ vnotex--SettingsWindow QToolBar {
     background-color: #F6F9FD;
     border-bottom: 1px solid #DFE7F2;
     padding: 4px 10px;
-    min-height: 0px;
-    max-height: 16777215px;
     spacing: 6px;
     qproperty-iconSize: 22px 22px;
     qproperty-layoutDirection: RightToLeft;
-}
-
-vnotex--SettingsWidget QToolBar > QWidget,
-vnotex--SettingsViewWindow QToolBar > QWidget,
-vnotex--SettingsViewWindow2 QToolBar > QWidget,
-vnotex--SettingsWindow QToolBar > QWidget {
-    min-height: 0px;
-    max-height: 16777215px;
 }
 
 vnotex--SettingsWidget QToolBar QToolButton,
