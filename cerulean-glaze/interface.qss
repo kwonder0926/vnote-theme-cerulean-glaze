@@ -484,6 +484,39 @@ vnotex--ViewSplit2 QTabBar[ViewSplitFlash="true"]::tab:selected {
     color: #FFFFFF;
 }
 
+/* Top-right corner buttons (Open Windows & Menu) — match tab bar height,
+ * gradient background, and bottom border so they sit vertically centered
+ * on a seamless header strip (SE_TabWidgetRightCorner bottom-aligns the
+ * corner widget to the tab bar). */
+vnotex--ViewSplit2 QWidget[ViewSplitCornerWidget="true"] {
+    background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #F6F9FD, stop:1 #EFF4FA);
+    border: none;
+    border-bottom: 1px solid #E2E8F0;
+    padding: 0px 4px;
+    margin: 0px;
+    min-height: 41px;
+}
+
+vnotex--ViewSplit2 QWidget[ViewSplitCornerWidget="true"] QToolButton {
+    background-color: transparent;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    padding: 4px 5px;
+    margin: 0px 1px;
+}
+
+vnotex--ViewSplit2 QWidget[ViewSplitCornerWidget="true"] QToolButton:hover {
+    background-color: #E6EFFC;
+    border: 1px solid #D5E4F7;
+    color: #1D4ED8;
+}
+
+vnotex--ViewSplit2 QWidget[ViewSplitCornerWidget="true"] QToolButton:pressed {
+    background-color: #DBEAFE;
+    border: 1px solid #93C5FD;
+    color: #1E40AF;
+}
+
 vnotex--ViewWindow2 QToolBar[ViewWindowToolBar="true"] {
     background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #FFFFFF, stop:1 #FAFCFF);
     border-bottom: 1px solid #E6ECF5;
@@ -1145,14 +1178,23 @@ QTreeView::item:disabled, QListView::item:disabled {
     color: #94A3B8;
 }
 
-/* Modern Tree Hierarchy Guides & Pill Chevrons (Outline + Nested Trees) */
+/* Modern Tree Hierarchy Guides & Pill Chevrons (Outline + Nested Trees)
+ * CRITICAL: Keep ::branch background OPAQUE (matching QTreeView's #F7FAFE),
+ * NOT transparent. In Qt 6 (qstylesheetstyle.cpp), PE_IndicatorBranch calls
+ * PE_PanelItemViewRow before painting ::branch, and because ::item:selected
+ * uses a gradient/color where alpha() != 1.0, QWindows11Style draws its native
+ * accent vertical bar inside every branch cell (N bars for depth N) along with
+ * the ::item:selected background. An opaque ::branch fill covers them cleanly. */
 QTreeView::branch,
 QTreeView::branch:hover,
 QTreeView::branch:selected,
 QTreeView::branch:selected:active,
 QTreeView::branch:selected:!active {
-    background-color: transparent;
+    background-color: #F7FAFE;
     border: none;
+    border-radius: 0px;
+    margin: 0px;
+    padding: 0px;
 }
 
 QTreeView::branch:has-siblings:!adjoins-item {
@@ -1194,6 +1236,40 @@ vnotex--OutlineViewer2 QTreeView {
     padding: 6px 4px;
     color: #1E293B;
     font-size: 13px;
+}
+
+/* Match OutlineView's #FFFFFF card background so opaque ::branch still masks
+ * Qt 6 / QWindows11Style's PE_PanelItemViewRow selection bars cleanly. */
+vnotex--OutlineView::branch,
+vnotex--OutlineView::branch:hover,
+vnotex--OutlineView::branch:selected,
+vnotex--OutlineView::branch:selected:active,
+vnotex--OutlineView::branch:selected:!active,
+vnotex--OutlineViewer QTreeWidget::branch,
+vnotex--OutlineViewer QTreeWidget::branch:hover,
+vnotex--OutlineViewer QTreeWidget::branch:selected,
+vnotex--OutlineViewer QTreeWidget::branch:selected:active,
+vnotex--OutlineViewer QTreeWidget::branch:selected:!active,
+vnotex--OutlineViewer2 QTreeWidget::branch,
+vnotex--OutlineViewer2 QTreeWidget::branch:hover,
+vnotex--OutlineViewer2 QTreeWidget::branch:selected,
+vnotex--OutlineViewer2 QTreeWidget::branch:selected:active,
+vnotex--OutlineViewer2 QTreeWidget::branch:selected:!active,
+vnotex--OutlineViewer QTreeView::branch,
+vnotex--OutlineViewer QTreeView::branch:hover,
+vnotex--OutlineViewer QTreeView::branch:selected,
+vnotex--OutlineViewer QTreeView::branch:selected:active,
+vnotex--OutlineViewer QTreeView::branch:selected:!active,
+vnotex--OutlineViewer2 QTreeView::branch,
+vnotex--OutlineViewer2 QTreeView::branch:hover,
+vnotex--OutlineViewer2 QTreeView::branch:selected,
+vnotex--OutlineViewer2 QTreeView::branch:selected:active,
+vnotex--OutlineViewer2 QTreeView::branch:selected:!active {
+    background-color: #FFFFFF;
+    border: none;
+    border-radius: 0px;
+    margin: 0px;
+    padding: 0px;
 }
 
 vnotex--OutlineView::item,
