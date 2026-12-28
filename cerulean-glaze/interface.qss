@@ -484,17 +484,17 @@ vnotex--ViewSplit2 QTabBar[ViewSplitFlash="true"]::tab:selected {
     color: #FFFFFF;
 }
 
-/* Top-right corner buttons (Open Windows & Menu) — match tab bar height,
- * gradient background, and bottom border so they sit vertically centered
- * on a seamless header strip (SE_TabWidgetRightCorner bottom-aligns the
- * corner widget to the tab bar). */
+/* Top-right corner buttons (Open Windows & Menu) — match tab bar gradient
+ * and bottom border, and vertically center the buttons via symmetric vertical
+ * margins on the QToolButtons instead of forcing min-height on the container.
+ * (ViewSplit2::eventFilter locks cornerWidget()->setMinimumHeight() to its
+ * resize height, so an explicit min-height taller than QTabBar overflows.) */
 vnotex--ViewSplit2 QWidget[ViewSplitCornerWidget="true"] {
     background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #F6F9FD, stop:1 #EFF4FA);
     border: none;
     border-bottom: 1px solid #E2E8F0;
     padding: 0px 4px;
     margin: 0px;
-    min-height: 41px;
 }
 
 vnotex--ViewSplit2 QWidget[ViewSplitCornerWidget="true"] QToolButton {
@@ -502,7 +502,7 @@ vnotex--ViewSplit2 QWidget[ViewSplitCornerWidget="true"] QToolButton {
     border: 1px solid transparent;
     border-radius: 6px;
     padding: 4px 5px;
-    margin: 0px 1px;
+    margin: 5px 1px;
 }
 
 vnotex--ViewSplit2 QWidget[ViewSplitCornerWidget="true"] QToolButton:hover {
