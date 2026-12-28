@@ -807,7 +807,10 @@ QMenu {
 }
 
 QMenu::icon {
-    margin: 4px 4px 4px 8px;
+    margin: 2px 6px 2px 6px;
+    padding: 3px;
+    border: 1px solid transparent;
+    border-radius: 5px;
 }
 
 QMenu::item {
@@ -826,9 +829,10 @@ QMenu::item:disabled {
     color: #94A3B8;
 }
 
-QMenu::icon:checked {
-    border: 1px solid #2563EB;
-    border-radius: 4px;
+QMenu::icon:checked { /* soft rounded pill badge for checked toggle actions */
+    background-color: #DBEAFE;
+    border: 1px solid #60A5FA;
+    border-radius: 5px;
 }
 
 QMenu::separator {
