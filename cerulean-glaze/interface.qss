@@ -113,6 +113,45 @@ QToolBarExtension#qt_toolbar_ext_button:pressed {
 }
 
 /* Top Window TitleBar */
+/* Unified Frameless Window TitleBar (vnotex--TitleBarContainer inherits QMenuBar!)
+ * Own the single full-width bottom divider here so it extends continuously
+ * beneath the right-side window control buttons (min / max / close) as well as
+ * TitleToolBar2. Keep natural content-driven height (no height clamps, which
+ * previously interfered with frameless window dragging).
+ * Avoid broad `vnotex--TitleBarContainer QWidget` descendant selectors because
+ * TitleToolBar2 owns child QMenus/QToolTips and Qt QSS walks QObject parent
+ * chains into popups — use `> QWidget` and explicitly restore opaque popup
+ * styling below. */
+vnotex--TitleBarContainer {
+    background-color: @widgets#qwidget#bg;
+    border: none;
+    border-bottom: 1px solid #E2E8F0;
+    padding: 0px;
+    margin: 0px;
+}
+
+vnotex--TitleBarContainer QToolBar,
+vnotex--TitleBarContainer > QWidget {
+    background-color: transparent;
+    border: none;
+}
+
+vnotex--TitleBarContainer QMenu {
+    color: #182230;
+    background-color: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 9px;
+    padding: 5px 0px;
+}
+
+vnotex--TitleBarContainer QToolTip {
+    border: 1px solid #334155;
+    border-radius: 7px;
+    padding: 6px 11px;
+    color: #F8FAFC;
+    background-color: #0F172A;
+}
+
 vnotex--TitleBar QLabel[TitleBarTitle="true"] {
     padding: 2px 4px;
     margin: 0px;
