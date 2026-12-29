@@ -136,6 +136,105 @@ vnotex--TitleBarContainer > QWidget {
     border: none;
 }
 
+vnotex--TitleBarContainer > QWidget > QToolButton {
+    background-color: transparent;
+    border: none;
+    border-radius: 4px;
+    padding: 0px;
+    margin: 1px 1px;
+    min-width: 18px;
+    max-width: 20px;
+    min-height: 16px;
+    max-height: 18px;
+}
+
+vnotex--TitleBarContainer > vnotex--TitleToolBar2 {
+    background-color: transparent;
+    border: none;
+    padding: 0px 4px;
+    spacing: 2px;
+    margin: 0px;
+}
+
+vnotex--TitleBarContainer > vnotex--TitleToolBar2 QToolButton {
+    background-color: transparent;
+    border: none;
+    border-radius: 5px;
+    margin: 0px 1px;
+    padding: 1px 5px;
+    min-width: 0px;
+    min-height: 0px;
+}
+
+vnotex--TitleBarContainer > vnotex--TitleToolBar2 QToolButton[popupMode="1"] {
+    padding-right: 16px;
+}
+
+vnotex--TitleBarContainer > vnotex--TitleToolBar2 QToolButton:hover {
+    background-color: #EBF3FE;
+    border: none;
+    color: #1D4ED8;
+}
+
+vnotex--TitleBarContainer > vnotex--TitleToolBar2 QToolButton:checked,
+vnotex--TitleBarContainer > vnotex--TitleToolBar2 QToolButton:pressed {
+    background-color: #DBEAFE;
+    border: none;
+    color: #1D4ED8;
+}
+
+/* CRITICAL: UnitedEntry::setupUI() runs BEFORE TitleToolBar2 is reparented into
+ * TitleBarContainer, and calls setMinimumHeight(m_comboBox->sizeHint().height() + 2).
+ * Matching vnotex--UnitedEntry / vnotex--TitleToolBar2 here ensures compact sizing
+ * takes effect during construction instead of locking in the global form height. */
+vnotex--UnitedEntry QComboBox,
+vnotex--TitleToolBar2 QComboBox,
+vnotex--TitleBarContainer QComboBox {
+    background-color: #FFFFFF;
+    color: #182230;
+    border: 1px solid #CBD5E1;
+    border-radius: 6px;
+    padding: 0px 4px;
+    min-height: 18px;
+}
+
+vnotex--UnitedEntry QComboBox:focus,
+vnotex--UnitedEntry QComboBox:on,
+vnotex--TitleToolBar2 QComboBox:focus,
+vnotex--TitleToolBar2 QComboBox:on,
+vnotex--TitleBarContainer QComboBox:focus,
+vnotex--TitleBarContainer QComboBox:on {
+    border: 1px solid #2563EB;
+    padding: 0px 4px;
+}
+
+vnotex--UnitedEntry QComboBox::drop-down,
+vnotex--TitleToolBar2 QComboBox::drop-down,
+vnotex--TitleBarContainer QComboBox::drop-down {
+    width: 18px;
+}
+
+vnotex--UnitedEntry QLineEdit,
+vnotex--TitleToolBar2 QLineEdit,
+vnotex--TitleBarContainer QLineEdit {
+    background-color: #FFFFFF;
+    color: #182230;
+    border: 1px solid #CBD5E1;
+    border-radius: 6px;
+    padding: 0px 4px;
+    min-height: 16px;
+}
+
+vnotex--UnitedEntry QComboBox QLineEdit,
+vnotex--TitleToolBar2 QComboBox QLineEdit,
+vnotex--TitleBarContainer QComboBox QLineEdit {
+    border: none;
+    background-color: transparent;
+    padding: 0px 4px;
+    margin: 0px;
+    min-height: 16px;
+}
+
 vnotex--TitleBarContainer QMenu {
     color: #182230;
     background-color: #FFFFFF;
@@ -1172,13 +1271,17 @@ QTreeView, QListView {
 }
 
 QTreeView::item, QListView::item {
-    padding: 6px 10px;
-    margin: 2px 2px;
-    min-height: 20px;
+    padding: 3px 6px;
+    margin: 0px 1px;
     border-radius: 7px;
     border: 1px solid transparent;
     border-left: 3px solid transparent;
     color: #1E293B;
+}
+
+vnotex--NotebookNodeView::item {
+    padding: 4px 6px;
+    margin: 0px 1px;
 }
 
 QTreeView QLineEdit,
@@ -1320,9 +1423,8 @@ vnotex--OutlineViewer QTreeWidget::item,
 vnotex--OutlineViewer2 QTreeWidget::item,
 vnotex--OutlineViewer QTreeView::item,
 vnotex--OutlineViewer2 QTreeView::item {
-    padding: 5px 8px;
-    margin: 1px 2px;
-    min-height: 20px;
+    padding: 3px 6px;
+    margin: 0px 1px;
     border-radius: 7px;
     color: #1E293B;
     font-weight: 500;
@@ -1355,8 +1457,8 @@ vnotex--OutlineViewer2 QTreeView::item:selected {
 
 vnotex--FileListView::item {
     border-bottom: none;
-    padding: 7px 10px;
-    margin: 2px 2px;
+    padding: 4px 6px;
+    margin: 0px 1px;
     border-radius: 7px;
 }
 
